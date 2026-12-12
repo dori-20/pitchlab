@@ -1,0 +1,445 @@
+.editor {
+  padding: 80px 5%;
+  background-color: var(--color-background);
+}
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.editor-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #47789E;
+}
+
+.editor-header h2 {
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.1;
+  margin: 8px 0;
+}
+
+.editor-description {
+  font-size: 14px;
+  color: #64748B;
+}
+
+.export-button {
+  padding: 14px 24px;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* 편집기 3열 레이아웃 */
+.editor-layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 220px;
+  gap: 16px;
+  align-items: start;
+}
+
+/* 좌우 패널 */
+.editor-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  background-color: var(--color-white);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #E2E8F0;
+}
+
+.editor-panel h3 {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.editor-panel button {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  background-color: var(--color-background);
+  color: var(--color-black);
+  font-size: 13px;
+}
+
+.formation-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.editor-panel .add-button {
+  background-color: var(--color-primary);
+  border: none;
+  font-weight: 600;
+}
+
+.editor-panel hr {
+  border: none;
+  border-top: 1px solid #E2E8F0;
+  margin: 6px 0;
+}
+
+/* 가운데 캔버스 영역 */
+.editor-canvas {
+  min-width: 0;
+  padding: 20px;
+  background-color: var(--color-white);
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+}
+
+.canvas-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.canvas-header span {
+  color: #64748B;
+  font-size: 12px;
+}
+
+.pitch-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.pitch-container > div {
+  flex-shrink: 0;
+  margin-inline: auto;
+}
+
+
+.empty-message {
+  color: #64748B;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.editor button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* 반응형 레이아웃 */
+@media (max-width: 1000px) {
+  .editor-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .editor-header h2 {
+    font-size: 42px;
+  }
+}
+.formation-buttons button {
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.formation-buttons button:hover {
+  background-color: #DCEEFF;
+  border-color: var(--color-primary);
+}
+
+.formation-buttons button.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-black);
+  font-weight: 700;
+}
+
+/* Formation header */
+
+.formation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.formation-header span {
+  font-size: 10px;
+  color: #94A3B8;
+}
+
+
+/* Formation grid */
+
+.formation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 2px 4px 4px 2px;
+}
+
+
+/* Formation card */
+
+.editor-panel .formation-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 6px;
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.formation-card span {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.editor-panel .formation-card:hover {
+  background-color: #EDF6FF;
+  border-color: var(--color-primary);
+}
+
+.editor-panel .formation-card.active {
+  background-color: #E1F1FF;
+  border-color: var(--color-primary);
+  color: #2563EB;
+}
+
+
+/* Mini pitch */
+
+.formation-preview {
+  display: block;
+  width: 100%;
+  height: 85px;
+}
+
+.preview-background {
+  fill: #E8EEF4;
+}
+
+.preview-lines {
+  fill: none;
+  stroke: #94A3B8;
+  stroke-width: 5;
+}
+
+.preview-player {
+  fill: #64748B;
+  transition: fill 0.2s ease;
+}
+
+.formation-card.active .preview-background {
+  fill: #D0E7F8;
+}
+
+.formation-card.active .preview-player {
+  fill: #3182CE;
+}
+
+
+/* Scrollbar */
+
+.formation-grid::-webkit-scrollbar {
+  width: 4px;
+}
+
+.formation-grid::-webkit-scrollbar-thumb {
+  background-color: #CBD5E1;
+  border-radius: 10px;
+}
+
+/* Team selector */
+
+.team-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.editor-panel .team-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background-color: #F8FAFC;
+  padding: 12px;
+  transition: all 0.2s ease;
+}
+
+.team-option div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.team-option strong {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.team-option small {
+  font-size: 10px;
+  color: #64748B;
+}
+
+.editor-panel .team-option.active {
+  background-color: #E1F1FF;
+  border-color: var(--color-primary);
+}
+
+
+/* Team colors */
+
+.team-dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.team-dot.home {
+  background-color: #63B3ED;
+}
+
+.team-dot.away {
+  background-color: #EF4444;
+}
+
+
+/* Add player button */
+
+.editor-panel .add-button.home {
+  background-color: #63B3ED;
+  color: #101C2C;
+}
+
+.editor-panel .add-button.away {
+  background-color: #EF4444;
+  color: #FFFFFF;
+}
+
+
+/* Canvas team count */
+
+.canvas-team-count {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.canvas-team-count span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Board mode toolbar */
+
+.board-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.board-mode-selector {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background-color: #F0F4F8;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+}
+
+.board-mode-selector button {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 5px;
+  background-color: transparent;
+  color: #64748B;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.board-mode-selector button:hover {
+  color: var(--color-black);
+}
+
+.board-mode-selector button.active {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+
+/* Disabled team option */
+
+.editor-panel .team-option:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .canvas-header {
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+
+  .board-toolbar {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .board-mode-selector {
+    display: flex;
+    width: 100%;
+  }
+
+  .board-mode-selector button {
+    flex: 1;
+    text-align: center;
+  }
+}
+.editor-canvas {
+  min-width: 0;
+}
+
+.pitch-container {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pitch-container > .responsive-pitch {
+  width: 100%;
+  max-width: 500px;
+  min-width: 0;
+  flex-shrink: 1;
+  margin: 0 auto;
+}
+
+.responsive-pitch .konvajs-content {
+  margin: 0 auto;
+}

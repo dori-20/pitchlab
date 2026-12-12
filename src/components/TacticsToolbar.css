@@ -1,0 +1,116 @@
+.tactics-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.toolbar-tools {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  background-color: #F0F4F8;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+}
+
+.tool-button {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 6px;
+  border: none;
+  border-radius: 6px;
+  background-color: transparent;
+  color: #64748B;
+  transition: all 0.2s ease;
+}
+
+.tool-button span {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.tool-button:hover:not(:disabled) {
+  background-color: #E2E8F0;
+  color: var(--color-black);
+}
+
+.tool-button.active {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.tool-button.active:hover {
+  background-color: var(--color-dark);
+  color: var(--color-white);
+}
+
+.tool-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.tool-description {
+  font-size: 11px;
+  color: #64748B;
+  line-height: 1.5;
+}
+/* Undo / Redo 영역 */
+
+.history-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.history-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #94A3B8;
+}
+
+.history-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.history-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  padding: 8px 12px;
+
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+
+  background-color: #FFFFFF;
+  color: var(--color-black);
+
+  font-size: 11px;
+  font-weight: 600;
+
+  transition: all 0.2s ease;
+}
+
+.history-button:hover:not(:disabled) {
+  background-color: #E1F1FF;
+  border-color: var(--color-primary);
+}
+
+.history-button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.history-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}

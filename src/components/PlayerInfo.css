@@ -1,0 +1,103 @@
+.player-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.player-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748B;
+}
+
+.player-field input[type="text"],
+.player-field input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+
+  background-color: var(--color-background);
+  color: var(--color-black);
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+
+  font-size: 14px;
+  outline: none;
+}
+
+.player-field input:focus {
+  border-color: var(--color-primary);
+}
+
+/* 색상 팔레트 */
+.color-palette {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.player-info .color-option {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+
+  border: 1px solid #CBD5E1;
+  border-radius: 50%;
+
+  transition: transform 0.15s;
+}
+
+.player-info .color-option:hover {
+  transform: scale(1.1);
+}
+
+.player-info .color-option.active {
+  outline: 2px solid var(--color-black);
+  outline-offset: 3px;
+}
+
+/* 사용자 지정 색상 */
+.custom-color {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 8px;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+}
+
+.custom-color input[type="color"] {
+  width: 36px;
+  height: 36px;
+  padding: 2px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.custom-color span {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* 삭제 버튼 */
+.player-info .delete-button {
+  background-color: #FEF2F2;
+  color: #DC2626;
+  border: 1px solid #FECACA;
+  font-weight: 600;
+}
+
+.player-info .delete-button:hover {
+  background-color: #FEE2E2;
+}
+
+.player-team-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748B;
+}
